@@ -1,0 +1,19 @@
+{
+  "files": {
+    "main.js": "/project-plan-diagram-poc/static/js/main.c36615c5.js",
+    "static/media/undraw_preferences_2bda.svg": "/project-plan-diagram-poc/static/media/undraw_preferences_2bda.d1be16b5a5985530f60c0e41ee900ded.svg",
+    "static/media/undraw_computer-files_7dj6.svg": "/project-plan-diagram-poc/static/media/undraw_computer-files_7dj6.28fb48b76cf167fb874bbb968a1b755a.svg",
+    "static/media/undraw_spreadsheets_bh6n.svg": "/project-plan-diagram-poc/static/media/undraw_spreadsheets_bh6n.95f24d060fda6c5deef9c7e9a98615e8.svg",
+    "static/media/undraw_date-picker_8qys.svg": "/project-plan-diagram-poc/static/media/undraw_date-picker_8qys.e0ed5c7029393de68c4c0d22add5a3db.svg",
+    "static/media/undraw_enter-password_1kl4.svg": "/project-plan-diagram-poc/static/media/undraw_enter-password_1kl4.2a67cd0373b170c714cda814e55bfd39.svg",
+    "static/media/undraw_online-banking_l9sn.svg": "/project-plan-diagram-poc/static/media/undraw_online-banking_l9sn.df61685d7e3cb571209352c8d05cd8a0.svg",
+    "static/media/undraw_task-list_qe3p.svg": "/project-plan-diagram-poc/static/media/undraw_task-list_qe3p.ef1ff259dbc8767d49b3b506aecec150.svg",
+    "static/media/undraw_user-account_fvqa.svg": "/project-plan-diagram-poc/static/media/undraw_user-account_fvqa.bb83e7d8f38e3210742927d1375ff415.svg",
+    "static/media/undraw_web-app_141a.svg": "/project-plan-diagram-poc/static/media/undraw_web-app_141a.87fd4478c20e036dc257eb3685667f7f.svg",
+    "index.html": "/project-plan-diagram-poc/index.html",
+    "main.c36615c5.js.map": "/project-plan-diagram-poc/static/js/main.c36615c5.js.map"
+  },
+  "entrypoints": [
+    "static/js/main.c36615c5.js"
+  ]
+}
