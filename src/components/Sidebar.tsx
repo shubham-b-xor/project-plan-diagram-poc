@@ -11,15 +11,17 @@ interface DraggableItemProps {
     id: string;
     label: string;
     icon: React.ReactNode;
+    customType: string;
     type?: string;
+    options?: string[];
+    description?: string;
 }
 
-function DraggableItem({ id, label, icon, type }: DraggableItemProps) {
+function DraggableItem({ id, label, icon, type, options, description, customType }: DraggableItemProps) {
     const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
         id,
-        data: { type: type ?? id, label, icon },
+        data: { type: type ?? id, label, icon, options, description, customType },
     });
-    // console.log('-> ', id, label, icon, type)
 
     return (
         <Box
@@ -114,6 +116,9 @@ export default function Sidebar() {
                             type="rectangle"
                             label={node.label}
                             icon={node.icon}
+                            description={node.description}
+                            options={node.options}
+                            customType={node.id}
                         />
                     </Grid>
                 ))}

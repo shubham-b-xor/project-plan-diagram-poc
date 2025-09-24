@@ -3,6 +3,7 @@ import { createSlice, PayloadAction, nanoid } from "@reduxjs/toolkit";
 export interface Node {
   id: string;
   type: "rectangle" | "circle" | "diamond";
+  customType: string;
   x: number;
   y: number;
   width: number;
@@ -14,6 +15,7 @@ export interface Node {
     stroke: string;
   };
   icon?: any;
+  options?: string[];
 }
 
 export interface Edge {
@@ -46,6 +48,7 @@ const diagramSlice = createSlice({
       state.nodes.push({
         id,
         type: action.payload.type || "rectangle",
+        customType: action.payload.customType || 'login',
         x: action.payload.x ?? 100,
         y: action.payload.y ?? 100,
         width: action.payload.width ?? 100,
@@ -56,7 +59,8 @@ const diagramSlice = createSlice({
           fill: action.payload.style?.fill || "#fff",
           stroke: action.payload.style?.stroke || "#333",
         },
-        icon: action.payload.icon
+        icon: action.payload.icon,
+        options: action.payload.options
       });
     },
     moveNode: (state, action: PayloadAction<{ id: string; x: number; y: number }>) => {

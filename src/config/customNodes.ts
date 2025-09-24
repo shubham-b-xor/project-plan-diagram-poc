@@ -7,6 +7,11 @@ import SheetSVG from '../assets/svg/undraw_spreadsheets_bh6n.svg';
 import ListSVG from '../assets/svg/undraw_task-list_qe3p.svg';
 import ProfileSVG from '../assets/svg/undraw_user-account_fvqa.svg';
 import DashboardSVG from '../assets/svg/undraw_web-app_141a.svg';
+
+const InputTypes = {
+    
+}
+
 export const customNodes = [
     {
         id: 'login',
@@ -17,6 +22,21 @@ export const customNodes = [
             stroke: '#ffffff',
         },
         icon: loginSVG,
+        description: '',
+        options: ['Email', 'Username', 'Password', 'Terms & Conditions'],
+        options2: {
+            email:{
+                Label: 'User Email',
+                isVisible: true,
+                validation: true,
+                inputType: 'TextBox'
+            }
+        }
+
+        // <>
+        // <text>Label *</text>
+        // <img>
+        // </>
     },
     {
         id: 'dashboard',
@@ -27,6 +47,7 @@ export const customNodes = [
             stroke: '#ffffff',
         },
         icon: DashboardSVG,
+        options: ['Profile', 'Settings', 'Admin Settings', 'Stats Page']
     },
     {
         id: 'calendar',

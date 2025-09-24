@@ -26,6 +26,7 @@ const Canvas = forwardRef<CanvasHandle, {}>((props, ref) => {
     const nodes = useSelector((state: RootState) => state.diagram.nodes);
     const edges = useSelector((state: RootState) => state.diagram.edges);
     const connectingFrom = useSelector((state: RootState) => state.diagram.connectingFrom);
+    const projectName = useSelector((state: RootState) => state.ui.projectName);
 
     const stageRef = useRef<any>(null);
     const [size, setSize] = useState({
@@ -38,11 +39,14 @@ const Canvas = forwardRef<CanvasHandle, {}>((props, ref) => {
     const [isPanning, setIsPanning] = useState(false);
     const panStart = useRef<{ x: number; y: number } | null>(null);
 
+    console.log('Nodes:: ', nodes);
+
     const { setNodeRef } = useDroppable({ id: "canvas" });
 
     useDndMonitor({
         onDragEnd(event) {
             if (!event.over || event.over.id !== "canvas") return;
+            console.log('Dragged: ', event.active.data.current)
             const type = event.active.data.current?.type;
             if (!type) return;
 
@@ -54,6 +58,7 @@ const Canvas = forwardRef<CanvasHandle, {}>((props, ref) => {
             dispatch(
                 addNode({
                     type,
+                    customType: event?.active?.data?.current?.customType,
                     x: pointer.x,
                     y: pointer.y,
                     width: type === "rectangle" ? 150 : 80,
@@ -61,6 +66,8 @@ const Canvas = forwardRef<CanvasHandle, {}>((props, ref) => {
                     label: event?.active?.data?.current?.label,
                     style: { fill: "#fff", stroke: "#000" },
                     icon: event?.active?.data?.current?.icon,
+                    description: event?.active?.data?.current?.description,
+                    options: event?.active?.data?.current?.options,
                 })
             );
         },
@@ -73,7 +80,7 @@ const Canvas = forwardRef<CanvasHandle, {}>((props, ref) => {
             const dataURL = stage.toDataURL({ pixelRatio: 2 });
             const a = document.createElement('a');
             a.href = dataURL;
-            a.download = 'diagram.png';
+            a.download = `${projectName}.png`;
             a.click();
         },
         exportJSON: () => {
@@ -82,7 +89,7 @@ const Canvas = forwardRef<CanvasHandle, {}>((props, ref) => {
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'diagram.json';
+            a.download = `${projectName}.json`;
             a.click();
             URL.revokeObjectURL(url);
         },
@@ -169,7 +176,7 @@ const Canvas = forwardRef<CanvasHandle, {}>((props, ref) => {
     return (
         <div
             ref={setNodeRef}
-            style={{ flex: 1, height: "90%", background: "#fafafa", position: 'relative' }}
+            style={{ flex: 1, height: "100%", background: "#fafafa", position: 'relative' }}
         >
 {/* @ts-ignore */}
             <Stage
@@ -219,8 +226,8 @@ const Canvas = forwardRef<CanvasHandle, {}>((props, ref) => {
                                 <Text
                                     text={edge.label || ""}
                                     x={(points[0] + points[2]) / 2 - 40}
-                                    y={(points[1] + points[3]) / 2 - 20}
-                                    width={80}
+                                    y={(points[1] + points[3]) / 2 - 30}
+                                    width={125}
                                     align="center"
                                     fill="#000"
                                     onClick={() => onEdgeClick(edge.id)}

@@ -15,13 +15,13 @@ const App: React.FC = () => {
   return (
     <Provider store={store}>
       <DndContext>
-        <Box display="flex" flexDirection="column" height="100vh">
+        <Box display="flex" flexDirection="column" height="95vh" overflow={'hidden'}>
           <TopBar
             onExportImage={() => canvasRef.current?.exportImage()}
             onExportJSON={() => canvasRef.current?.exportJSON()}
             onImportJSON={(data) => canvasRef.current?.importJSON(data)}
           />
-          <Box display="flex" flex={1}>
+          <Box display="flex" height={'85vh'} flex={1}>
             <Sidebar />
             <Canvas ref={canvasRef} />
             <PropertiesPanel />

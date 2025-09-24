@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { Rect, Text, Circle, Image as KonvaImage } from "react-konva";
 import useImage from "use-image";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import {
     moveNode,
     selectNode,
@@ -9,7 +9,7 @@ import {
     finishConnecting,
     deleteNode,
 } from "../store/diagramSlice";
-import { grey } from "@mui/material/colors";
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
 interface NodeItemProps {
     node: any;
@@ -18,8 +18,13 @@ interface NodeItemProps {
 
 const NodeItem: React.FC<NodeItemProps> = ({ node, connectingFrom }) => {
     const dispatch = useDispatch();
+    const [showPanel, setShowPanel] = useState(false)
     const [img] = useImage(typeof node.icon === "string" ? node.icon : undefined);
-
+    console.log('opts: ', node.options)
+    let description = node.description ?? '';
+    if (node.options && node.options.length > 0) {
+        description = description + '\n - ' + node.options.join('\n - ');
+    }
     return (
         <>
             <Rect
@@ -54,10 +59,40 @@ const NodeItem: React.FC<NodeItemProps> = ({ node, connectingFrom }) => {
                 fill={"#000000ff"}
             />
 
-            {/* optional description below the node */}
-            {node.description ? (
+            {showPanel ? (
+                (node.description || node.options) && description !== '' ?
+                    <Text
+                        text={description}
+                        x={node.x}
+                        y={node.y + node.height + 6}
+                        width={node.width}
+                        align="left"
+                        verticalAlign="top"
+                        padding={5}
+                        fontSize={12}
+                        fill={"#333"}
+                        dash={[4, 4]}
+                        onClick={() => dispatch(selectNode(node.id))}
+                    />
+                    :
+                    <Text
+                        text={'No description or options'}
+                        x={node.x}
+                        y={node.y + node.height + 6}
+                        width={node.width}
+                        align="left"
+                        verticalAlign="top"
+                        padding={5}
+                        fontSize={12}
+                        fill={"#333"}
+                        dash={[4, 4]}
+                        onClick={() => dispatch(selectNode(node.id))}
+                    />
+            ) : null}
+
+            {/* {node.options ? (
                 <Text
-                    text={node.description}
+                    text={node.options.join('\n')}
                     x={node.x}
                     y={node.y + node.height + 4}
                     width={node.width}
@@ -68,7 +103,7 @@ const NodeItem: React.FC<NodeItemProps> = ({ node, connectingFrom }) => {
                     fill={"#333"}
                     dash={[4, 4]}
                 />
-            ) : null}
+            ) : null} */}
 
             {img && (
                 <KonvaImage
@@ -105,14 +140,21 @@ const NodeItem: React.FC<NodeItemProps> = ({ node, connectingFrom }) => {
                 }}
             />
 
-            {/* small delete button at top-right of node */}
             <Text
                 text={"×"}
                 x={node.x + node.width - 14}
-                y={node.y - 12}
+                y={node.y - 16}
                 fontSize={14}
                 fill="#d32f2f"
                 onClick={() => dispatch(deleteNode(node.id))}
+            />
+            <Text
+                text={showPanel ? '\u25B2' : '\u25BC'}
+                x={node.x + node.width - 14}
+                y={node.y + 120}
+                fontSize={14}
+                fill="#28c950ff"
+                onClick={() => setShowPanel(!showPanel)}
             />
         </>
     );
